@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Showcase: dev",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm start",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Open Browser",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "${workspaceFolder}/.vscode/open-browser.sh http://localhost:4300",
+      "cwd": "${workspaceFolder}",
+      "presentation": { "hidden": true }
+    },
+    {
+      "name": "Showcase: debug in Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "Showcase: dev",
+      "url": "http://localhost:4300",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "name": "Library: test",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm test",
+      "cwd": "${workspaceFolder}"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Showcase: dev + Open Browser",
+      "configurations": ["Showcase: dev", "Open Browser"],
+      "stopAll": true,
+      "presentation": { "order": 1 }
+    }
+  ]
+}

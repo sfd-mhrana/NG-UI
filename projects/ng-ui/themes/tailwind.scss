@@ -1,0 +1,212 @@
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+@theme inline {
+  /* ─── Border radius (preset-driven) ─────────────────────────────────────────
+     Every rounded-* step resolves from the active preset. The mapping is offset
+     by one deliberately — Tailwind's `rounded-lg`, the app's most-used control
+     radius, lands on the preset's *medium* semantic step, not its large one —
+     and the far ends are covered too, so no rounded-* utility is left holding a
+     fixed Tailwind default that would look identical under every preset. */
+  --radius-border:           var(--content-border-radius);
+  --radius-xs:               var(--f-radius-xs);
+  --radius-sm:               var(--f-border-radius-sm);
+  --radius-md:               var(--f-border-radius-sm);
+  --radius-lg:               var(--f-border-radius-md);
+  --radius-xl:               var(--f-border-radius-lg);
+  --radius-2xl:              var(--f-border-radius-xl);
+  --radius-3xl:              var(--f-radius-3xl);
+  --radius-4xl:              var(--f-radius-4xl);
+
+  /* ─── Line weight (preset-driven) ───────────────────────────────────────────
+     Tailwind resolves a bare `border` / `divide-*` against this key, so routing
+     it through the preset is what lets a heavy-linework preset thicken every
+     border in the app without touching a single component. Explicit widths —
+     `border-2` and friends — are unaffected. */
+  --default-border-width:    var(--f-border-width, 1px);
+
+  /* ─── Shadows (preset-driven) ───────────────────────────── */
+  --shadow-sm:               var(--f-shadow-sm);
+  --shadow-md:               var(--f-shadow);
+  --shadow-lg:               var(--f-shadow-lg);
+  --shadow-xl:               var(--f-shadow-xl);
+  --shadow-2xl:              var(--f-shadow-2xl);
+
+  /* ─── Primary palette ───────────────────────────────────── */
+  --color-primary:           var(--f-primary-color);
+  --color-primary-50:        var(--f-primary-50);
+  --color-primary-100:       var(--f-primary-100);
+  --color-primary-200:       var(--f-primary-200);
+  --color-primary-300:       var(--f-primary-300);
+  --color-primary-400:       var(--f-primary-400);
+  --color-primary-500:       var(--f-primary-500);
+  --color-primary-600:       var(--f-primary-600);
+  --color-primary-700:       var(--f-primary-700);
+  --color-primary-800:       var(--f-primary-800);
+  --color-primary-900:       var(--f-primary-900);
+  --color-primary-950:       var(--f-primary-950);
+  --color-primary-contrast:  var(--f-primary-contrast-color);
+  --color-primary-emphasis:  var(--f-primary-active-color);
+
+  /* ─── Surface palette ───────────────────────────────────── */
+  --color-surface-0:         var(--f-surface-0);
+  --color-surface-50:        var(--f-surface-50);
+  --color-surface-100:       var(--f-surface-100);
+  --color-surface-200:       var(--f-surface-200);
+  --color-surface-300:       var(--f-surface-300);
+  --color-surface-400:       var(--f-surface-400);
+  --color-surface-500:       var(--f-surface-500);
+  --color-surface-600:       var(--f-surface-600);
+  --color-surface-700:       var(--f-surface-700);
+  --color-surface-800:       var(--f-surface-800);
+  --color-surface-900:       var(--f-surface-900);
+  --color-surface-950:       var(--f-surface-950);
+
+  /* ─── Surface semantic ──────────────────────────────────── */
+  --color-surface-ground:    var(--surface-ground, var(--f-surface-100));
+  --color-surface-card:      var(--f-content-background);
+  --color-surface-hover:     var(--f-content-hover-background);
+  --color-surface-border:    var(--f-content-border-color);
+
+  /* ─── Text semantic ─────────────────────────────────────── */
+  --color-muted-color:       var(--f-text-muted-color);
+}
+
+/* ── Status color palettes (static; referenced as var(--f-<color>-<shade>)) ── */
+:root {
+  --f-red-50: #fef2f2;    --f-red-100: #fee2e2;    --f-red-400: #f87171;    --f-red-500: #ef4444;    --f-red-700: #b91c1c;
+  --f-orange-50: #fff7ed; --f-orange-100: #ffedd5; --f-orange-400: #fb923c; --f-orange-500: #f97316; --f-orange-700: #c2410c;
+  --f-yellow-50: #fefce8; --f-yellow-100: #fef9c3; --f-yellow-400: #facc15; --f-yellow-500: #eab308; --f-yellow-700: #a16207;
+  --f-green-50: #f0fdf4;  --f-green-100: #dcfce7;  --f-green-400: #4ade80;  --f-green-500: #22c55e;  --f-green-700: #15803d;
+  --f-blue-50: #eff6ff;   --f-blue-100: #dbeafe;   --f-blue-400: #60a5fa;   --f-blue-500: #3b82f6;   --f-blue-700: #1d4ed8;
+  --f-indigo-50: #eef2ff; --f-indigo-100: #e0e7ff; --f-indigo-400: #818cf8; --f-indigo-500: #6366f1; --f-indigo-700: #4338ca;
+}
+
+/* ── Legacy PrimeUI utility aliases (recreated without the plugin) ── */
+@utility text-color       { color: var(--text-color); }
+@utility border-surface   { border-color: var(--surface-border); }
+@utility surface-card     { background-color: var(--surface-card); }
+@utility surface-ground   { background-color: var(--surface-ground); }
+@utility surface-overlay  { background-color: var(--surface-overlay); }
+@utility surface-section  { background-color: var(--surface-card); }
+@utility bg-emphasis      { background-color: var(--surface-hover); }
+@utility outline-primary  { outline-width: 2px; outline-style: solid; outline-color: var(--primary-color); }
+
+/* Preset-driven focus ring: Aura = 1px solid, Lara = none, Nora = 2px inset. */
+@utility ring-focus {
+  outline-width: var(--f-focus-ring-width);
+  outline-style: var(--f-focus-ring-style);
+  outline-offset: var(--f-focus-ring-offset);
+  outline-color: var(--f-focus-ring-color);
+}
+
+/* ── Control density and shape (preset-driven) ──────────────────────────────
+   Form fields and buttons used to hard-code their padding and radius as fixed
+   Tailwind classes, which meant a preset could recolour the UI but never change
+   how dense or how sharp it felt — the difference that actually reads as a
+   different design language. These utilities put both under the preset's
+   control; the small and large steps are derived from the base so a preset
+   only has to state one value per axis. */
+
+@utility f-field {
+  padding-inline: var(--f-field-padding-x);
+  padding-block: var(--f-field-padding-y);
+  border-radius: var(--f-field-border-radius);
+  font-weight: var(--f-field-font-weight);
+}
+
+@utility f-field-sm {
+  padding-inline: calc(var(--f-field-padding-x) - 0.125rem);
+  padding-block: calc(var(--f-field-padding-y) - 0.125rem);
+  border-radius: var(--f-field-border-radius);
+  font-weight: var(--f-field-font-weight);
+}
+
+@utility f-field-lg {
+  padding-inline: calc(var(--f-field-padding-x) + 0.25rem);
+  padding-block: calc(var(--f-field-padding-y) + 0.25rem);
+  border-radius: var(--f-field-border-radius);
+  font-weight: var(--f-field-font-weight);
+}
+
+/* Multi-value triggers (multiselect, treeselect, cascadeselect, autocomplete) whose
+   chips already supply most of the row height, so they take one step less block
+   padding than a plain field. The min-height keeps an empty or single-row trigger
+   exactly as tall as a plain field (one line, both paddings, both borders) in every
+   preset, so it lines up with the inputs and buttons beside it. */
+@utility f-field-compact {
+  min-height: calc(1lh + 2 * var(--f-field-padding-y) + 2px);
+  padding-inline: var(--f-field-padding-x);
+  padding-block: calc(var(--f-field-padding-y) - 0.125rem);
+  border-radius: var(--f-field-border-radius);
+  font-weight: var(--f-field-font-weight);
+}
+
+/* Shape only — for the parts of a composite field (a select trigger's panel, a
+   segmented control's ends) that inherit the field radius but set their own box. */
+@utility f-field-shape {
+  border-radius: var(--f-field-border-radius);
+}
+
+@utility f-btn {
+  padding-inline: var(--f-button-padding-x);
+  padding-block: var(--f-button-padding-y);
+  border-radius: var(--f-button-border-radius);
+  font-weight: var(--f-button-font-weight);
+  letter-spacing: var(--f-button-letter-spacing);
+}
+
+@utility f-btn-sm {
+  padding-inline: calc(var(--f-button-padding-x) - 0.25rem);
+  padding-block: calc(var(--f-button-padding-y) - 0.125rem);
+  border-radius: var(--f-button-border-radius);
+  font-weight: var(--f-button-font-weight);
+  letter-spacing: var(--f-button-letter-spacing);
+}
+
+@utility f-btn-lg {
+  padding-inline: calc(var(--f-button-padding-x) + 0.25rem);
+  padding-block: calc(var(--f-button-padding-y) + 0.25rem);
+  border-radius: var(--f-button-border-radius);
+  font-weight: var(--f-button-font-weight);
+  letter-spacing: var(--f-button-letter-spacing);
+}
+
+/* Icon-only buttons stay square and match a labelled button's height: the icon is
+   1em tall but a label is 1lh, so the missing half-line is added to every side. */
+@utility f-btn-icon {
+  padding: calc(var(--f-button-padding-y) + (1lh - 1em) / 2);
+  border-radius: var(--f-button-border-radius);
+  font-weight: var(--f-button-font-weight);
+  letter-spacing: var(--f-button-letter-spacing);
+}
+
+@utility f-btn-icon-sm {
+  padding: calc(var(--f-button-padding-y) - 0.125rem + (1lh - 1em) / 2);
+  border-radius: var(--f-button-border-radius);
+  font-weight: var(--f-button-font-weight);
+  letter-spacing: var(--f-button-letter-spacing);
+}
+
+@utility f-btn-icon-lg {
+  padding: calc(var(--f-button-padding-y) + 0.25rem + (1lh - 1em) / 2);
+  border-radius: var(--f-button-border-radius);
+  font-weight: var(--f-button-font-weight);
+  letter-spacing: var(--f-button-letter-spacing);
+}
+
+/* A pill button keeps its shape in every preset — only the padding follows. */
+@utility f-btn-round {
+  border-radius: 9999px;
+}
+
+/* Floating panels — dropdown lists, popovers, dialogs. */
+@utility f-overlay {
+  border-radius: var(--f-overlay-border-radius);
+  box-shadow: var(--f-overlay-shadow);
+}
+
+/* An inline panel that shares the overlay's shape but sits in the page, so it
+   takes no elevation of its own — an inline datepicker, for one. */
+@utility f-overlay-shape {
+  border-radius: var(--f-overlay-border-radius);
+}

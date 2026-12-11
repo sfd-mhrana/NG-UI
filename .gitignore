@@ -1,0 +1,16 @@
+/dist
+/out-tsc
+/tmp
+/node_modules
+/.angular
+/coverage
+*.tgz
+npm-debug.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/open-browser.sh

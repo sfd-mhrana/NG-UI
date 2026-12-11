@@ -1,0 +1,60 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Showcase: dev",
+      "type": "npm",
+      "script": "start",
+      "isBackground": true,
+      "presentation": { "group": "dev", "panel": "dedicated" },
+      "problemMatcher": {
+        "owner": "angular",
+        "pattern": { "regexp": "^__never__$" },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "Changes detected|Building|Initial chunk files",
+          "endsPattern": "Application bundle generation (complete|failed)|Watch mode enabled"
+        }
+      }
+    },
+    {
+      "label": "Open Browser",
+      "type": "shell",
+      "command": "${workspaceFolder}/.vscode/open-browser.sh http://localhost:4300",
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Showcase: dev + Open Browser",
+      "dependsOn": ["Showcase: dev", "Open Browser"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Library: build",
+      "type": "npm",
+      "script": "build",
+      "group": "build",
+      "presentation": { "panel": "dedicated" },
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "Library: test",
+      "type": "npm",
+      "script": "test",
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Library: test (watch)",
+      "type": "npm",
+      "script": "test:watch",
+      "isBackground": true,
+      "group": "test",
+      "presentation": { "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ]
+}
